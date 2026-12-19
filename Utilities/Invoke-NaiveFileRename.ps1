@@ -13,9 +13,9 @@ param (
     [string]$Replace
 )
 
-Get-ChildItem -Path $Path -File | ForEach-Object {
+Get-ChildItem -LiteralPath $Path -File -Recurse | ForEach-Object {
     if ($_.Name -like "*$Find*") {
         $NewName = $_.Name -replace [regex]::Escape($Find), $Replace
-        Rename-Item -Path $_.FullName -NewName $NewName
+        Rename-Item -LiteralPath $_.FullName -NewName $NewName
     }
 }
